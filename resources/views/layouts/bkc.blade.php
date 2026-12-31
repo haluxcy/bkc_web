@@ -26,13 +26,13 @@
 
     {{-- Sidebar (Drawer di HP, tetap di Desktop) --}}
     <aside id="sidebar-drawer"
-           class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 lg:static lg:inset-auto bg-gradient-to-b {{ $accent['ring'] }} text-slate-100 flex flex-col shrink-0 border-r border-slate-800/80 transition-transform duration-200 ease-out">
+           class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-gradient-to-b {{ $accent['ring'] }} text-slate-100 flex flex-col shrink-0 border-r border-slate-800/80 transition-transform duration-200 ease-out">
         <div class="px-5 py-4 lg:px-6 lg:py-5 border-b border-white/10 flex items-start justify-between gap-3">
             <div>
                 <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border text-[11px] font-semibold tracking-wide uppercase {{ $accent['badge'] }}">
                     BKC Wilayah 2
                 </div>
-                <h1 class="mt-2.5 text-xl font-bold tracking-tight text-white">Cianjur Portal</h1>
+                <h1 class="mt-2.5 text-xl font-bold tracking-tight text-white">Bandung Karate Club</h1>
                 <p class="text-xs text-slate-400 mt-0.5">Manajemen Dojo, Sabuk & UKT</p>
             </div>
             <button type="button" id="sidebar-close"
@@ -52,19 +52,31 @@
                 <a href="{{ route('pelatih.ukt.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('pelatih.ukt.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
                     <span>Daftar UKT & Invoice</span>
                 </a>
-            @elseif($role === 'admin')
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                    <span>Dashboard</span>
-                </a>
-                <a href="{{ route('admin.dojos.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dojos.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                    <span>Master Dojo</span>
-                </a>
-                <a href="{{ route('admin.trainers.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.trainers.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                    <span>Data Pelatih Wilayah</span>
-                </a>
-                <a href="{{ route('admin.ukt.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.ukt.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
-                    <span>Periode & Kelulusan UKT</span>
-                </a>
+           @elseif($role === 'admin')
+    <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Dashboard</span>
+    </a>
+    <a href="{{ route('admin.dojos.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dojos.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Master Dojo</span>
+    </a>
+    <a href="{{ route('admin.students.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.students.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Data Siswa</span>
+    </a>
+    <a href="{{ route('admin.trainers.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.trainers.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Data Pelatih Wilayah</span>
+    </a>
+    <a href="{{ route('admin.users.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.users.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Akun & Role</span>
+    </a>
+    <a href="{{ route('bendahara.invoices.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('bendahara.invoices.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Invoice UKT Per Dojo</span>
+    </a>
+    <a href="{{ route('bendahara.cashflow.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('bendahara.cashflow.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Kas & Keuangan</span>
+    </a>
+    <a href="{{ route('admin.ukt.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.ukt.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+        <span>Periode & Kelulusan UKT</span>
+    </a>
             @elseif($role === 'bendahara')
                 <a href="{{ route('bendahara.invoices.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('bendahara.invoices.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
                     <span>Invoice UKT Per Dojo</span>
@@ -84,7 +96,6 @@
                 </a>
             @endif
         </nav>
-
         <div class="p-4 m-3 rounded-2xl bg-white/5 border border-white/10">
             <div class="text-sm font-semibold text-white truncate">{{ auth()->user()->name }}</div>
             <div class="mt-1 flex items-center gap-1.5 flex-wrap">

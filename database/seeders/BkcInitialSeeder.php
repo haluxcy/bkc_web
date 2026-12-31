@@ -12,17 +12,18 @@ class BkcInitialSeeder extends Seeder
     public function run(): void
     {
         $belts = [
-            ['nama_sabuk' => 'Sabuk Putih', 'urutan' => 1, 'biaya_ukt' => 100000],
-            ['nama_sabuk' => 'Sabuk Kuning', 'urutan' => 2, 'biaya_ukt' => 110000],
-            ['nama_sabuk' => 'Sabuk Hijau', 'urutan' => 3, 'biaya_ukt' => 120000],
-            ['nama_sabuk' => 'Sabuk Biru', 'urutan' => 4, 'biaya_ukt' => 130000],
-            ['nama_sabuk' => 'Sabuk Coklat', 'urutan' => 5, 'biaya_ukt' => 150000],
+            ['nama_sabuk' => 'Sabuk Putih', 'urutan' => 1, 'biaya_ukt' => 350000],
+            ['nama_sabuk' => 'Sabuk Kuning', 'urutan' => 2, 'biaya_ukt' => 350000],
+            ['nama_sabuk' => 'Sabuk Oranye', 'urutan' => 3, 'biaya_ukt' => 350000],
+            ['nama_sabuk' => 'Sabuk Hijau', 'urutan' => 4, 'biaya_ukt' => 350000],
+            ['nama_sabuk' => 'Sabuk Biru', 'urutan' => 5, 'biaya_ukt' => 350000],
+            ['nama_sabuk' => 'Sabuk Coklat', 'urutan' => 6, 'biaya_ukt' => 350000],
         ];
         foreach ($belts as $b) {
             Belt::firstOrCreate(['urutan' => $b['urutan']], $b);
         }
 
-        User::firstOrCreate(['email' => 'admin@bkc.test'], [
+        User::firstOrCreate(['email' => 'admin@bkc'], [
             'name' => 'Admin Wilayah 2',
             'password' => 'password123',
             'role' => 'admin',
@@ -30,7 +31,7 @@ class BkcInitialSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        User::firstOrCreate(['email' => 'bendahara@bkc.test'], [
+        User::firstOrCreate(['email' => 'bendahara@bkc'], [
             'name' => 'Bendahara Wilayah 2',
             'password' => 'password123',
             'role' => 'bendahara',
@@ -38,7 +39,7 @@ class BkcInitialSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        User::firstOrCreate(['email' => 'kestafel@bkc.test'], [
+        User::firstOrCreate(['email' => 'kestafel@bkc'], [
             'name' => 'Kestafel Wilayah 2',
             'password' => 'password123',
             'role' => 'kestafel',
@@ -46,7 +47,7 @@ class BkcInitialSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        $pelatih = User::firstOrCreate(['email' => 'pelatih@bkc.test'], [
+        $pelatih = User::firstOrCreate(['email' => 'pelatih@bkc'], [
             'name' => 'Pelatih Utama Contoh',
             'password' => 'password123',
             'role' => 'pelatih',

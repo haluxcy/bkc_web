@@ -35,7 +35,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Tingkat DAN</label>
-                    <input type="text" name="dan_level" placeholder="DAN 1" class="w-full rounded-xl border-slate-300 text-sm focus:border-amber-500 focus:ring-amber-500">
+                    <input type="text" name="dan_level" placeholder="1" class="w-full rounded-xl border-slate-300 text-sm focus:border-amber-500 focus:ring-amber-500">
                 </div>
             </div>
             <div>
@@ -60,6 +60,7 @@
                         <th class="px-4 py-3">DAN</th>
                         <th class="px-4 py-3">Dojo Binaan</th>
                         <th class="px-4 py-3">Kontak</th>
+                        <th class="px-4 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -84,9 +85,25 @@
                                 @endforelse
                             </td>
                             <td class="px-4 py-3 text-xs text-slate-600">{{ $t->no_hp ?? '-' }}</td>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-2">
+                                    <a href="{{ route('admin.trainers.edit', $t) }}"
+                                       class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                                        Edit
+                                    </a>
+                                    <form method="POST" action="{{ route('admin.users.toggle', $t) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                                class="px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-800 hover:bg-amber-100 transition cursor-pointer">
+                                            {{ ($t->is_active ?? true) ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Belum ada data pelatih.</td></tr>
+                        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Belum ada data pelatih.</td></tr>
                     @endforelse
                 </tbody>
             </table>

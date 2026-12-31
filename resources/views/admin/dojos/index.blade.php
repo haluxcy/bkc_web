@@ -57,6 +57,7 @@
                         <th class="px-4 py-3">Pelatih Utama</th>
                         <th class="px-4 py-3">Jadwal</th>
                         <th class="px-4 py-3 text-center">Murid</th>
+                        <th class="px-4 py-3 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -71,9 +72,25 @@
                             <td class="px-4 py-3 text-center">
                                 <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800">{{ $d->students_count }}</span>
                             </td>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-2">
+                                    <a href="{{ route('admin.dojos.edit', $d) }}"
+                                       class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+                                        Edit
+                                    </a>
+                                    <form method="POST" action="{{ route('admin.dojos.toggle', $d) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit"
+                                                class="px-3 py-1.5 rounded-lg border border-amber-200 bg-amber-50 text-xs font-semibold text-amber-800 hover:bg-amber-100 transition cursor-pointer">
+                                            {{ ($d->is_active ?? true) ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Belum ada data dojo.</td></tr>
+                        <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Belum ada data dojo.</td></tr>
                     @endforelse
                 </tbody>
             </table>
