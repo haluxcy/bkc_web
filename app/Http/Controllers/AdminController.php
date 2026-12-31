@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Admin\UktPeriodController;
+use App\Http\Controllers\Admin\UktAssignmentController;
+
 use App\Models\Belt;
 use App\Models\Dojo;
 use App\Models\Student;

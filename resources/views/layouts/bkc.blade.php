@@ -52,6 +52,9 @@
                 <a href="{{ route('pelatih.ukt.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('pelatih.ukt.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
                     <span>Daftar UKT & Invoice</span>
                 </a>
+                <a href="{{ route('pelatih.assessments.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('pelatih.assessments.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+    <span>Penilaian Ujian UKT</span>
+</a>
            @elseif($role === 'admin')
     <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
         <span>Dashboard</span>
@@ -70,6 +73,9 @@
     </a>
     <a href="{{ route('bendahara.invoices.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('bendahara.invoices.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
         <span>Invoice UKT Per Dojo</span>
+    </a>
+    <a href="{{ route('admin.ukt.assignments') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.ukt.assignments') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
+    <span>Plotting Penguji UKT</span>
     </a>
     <a href="{{ route('bendahara.cashflow.index') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('bendahara.cashflow.*') ? $accent['active'] : 'text-slate-300 hover:bg-white/10 hover:text-white' }}">
         <span>Kas & Keuangan</span>
